@@ -1,4 +1,4 @@
-# MySql 基础  
+# 1.MySql 基础  
 ## MySql 体系架构  
 **连接组件**  
 > **SQL服务器**  
@@ -38,11 +38,46 @@ Innodb    支持 主外键 事务， 行锁，适合高并发， 缓存索引跟
 * 隔离性（isolation）  一个事务的执行不能被其他事务干扰  
 * 持久性（durability） 事务提交就会永久保存在数据库里不会丢失  
   
-事务并发引发的问题    严重性来排  脏读> 不可重复读> 幻读
-脏读
-不可重复读
-幻读
-SQL 标准中的四种隔离级别  
+`事务并发引发的问题 `   严重性来排  脏读> 不可重复读> 幻读  
+脏读  一个事务读取了另一个事务修改没提交的数据  
+不可重复读  事务对相同数据读取两次得到结果不同  
+幻读    事务执行过程中，另一个事情读取新添加的记录  
+`SQL 标准中的四种隔离级别  `  
+READ UNCOMMITTED：未提交读  - 脏读  不可重复读  幻读      
+READ COMMITTED：已提交读  -   不可重复读   幻读   
+REPEATABLE READ：可重复读  -  幻读   
+SERIALIZABLE：可串行化  -      
+Oracle 支持 已提交读，可串行化    
+MySQL REPEATABLE READ 可重复读 隔离级别下 阻止幻读发生    
+设置事务的隔离级别  SET [GLOBAL|SESSION] TRANSACTION ISOLATION LEVEL level （）;    
+  
+`事务基本语法`  
+begin  
+START TRANSACTION  
+rollback  
+commit  
+SAVEPOINT  ex: ROLLBACK TO [SAVEPOINT] 
+`隐式提交`  的情况， 及时不写commit 也会自动提交  
+比如 用CREATE、ALTER、DROP 等语句去修改这些所谓的数据库对象  
+    
+    
+    
+    
+    
+# 2.表结构设计和数据类型优化  
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
